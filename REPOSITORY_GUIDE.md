@@ -87,7 +87,7 @@ FAA is a single-store grocery delivery system for Hospet. The same React app ser
 | `phone.ts`, `address.ts` | Indian mobile normalization, labels and address presentation. |
 | `eta.ts` | Arrival estimate, terminal statuses and cancellation countdown. |
 | `reorder.ts` | Rebuilds a basket from historical items while reporting unavailable/repriced products. |
-| `search.ts`, `recentSearches.ts` | Local bilingual search and device query history. |
+| `search.ts`, `sound.ts`, `recentSearches.ts` | Local bilingual search, matching by sound for Kannada typed in English letters, and device query history. |
 | `geo.ts` | Coordinates, distances, nearest zone, geolocation errors and map links. |
 | `csv.ts` | Quoted CSV parsing and integer/rupee conversion for imports. |
 | `offlineQueue.ts` | Durable rider action queue; retry transport errors and discard server refusals. |
