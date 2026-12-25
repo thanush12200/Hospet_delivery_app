@@ -398,7 +398,7 @@ The interface follows the conventions Indian quick-commerce users already know â
 
 The visual identity, colours and assets are this project's own. No third-party branding is copied.
 
-Product names carry a Kannada field (`name_kn`) alongside English, and search matches both. In Hospet that is a usability requirement, not a nicety.
+Product names carry a Kannada field (`name_kn`) alongside English, and search matches both. Kannada typed in English letters ("haalu", "sakre") is matched by sound, with small spelling differences allowed, and `src/constants/localWords.ts` lists local words such as "ulligaddi" for onion. In Hospet that is a usability requirement, not a nicety.
 
 ---
 
