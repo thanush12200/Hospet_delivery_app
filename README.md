@@ -172,6 +172,18 @@ everything migrations need.
 `auth.uid()` and the `anon` / `authenticated` roles for plain Postgres;
 Supabase has real versions and the shim would overwrite them.
 
+### Keeping the database awake
+
+Supabase pauses a free project after about a week with almost no requests, and
+the shop then shows only "Loading…". `.github/workflows/keep-awake.yml` asks for
+the product list every four hours to prevent that. When it gets no answer, the
+run fails and GitHub emails the owner.
+
+- **The project is paused anyway:** open it in the Supabase dashboard and choose
+  **Resume project**. It comes back with its data and settings.
+- **GitHub has switched the job off**, which it does after 60 days without a
+  commit: `gh workflow enable keep-awake.yml`.
+
 ### Test phone numbers (no SMS provider needed)
 
 Customers sign in by phone OTP. Until an SMS provider is configured, add test

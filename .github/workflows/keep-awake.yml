@@ -1,0 +1,32 @@
+# Supabase pauses a free project after about a week with almost no requests,
+# and the shop then shows only "Loading…" to everyone. This asks the database
+# for the product list a few times a day, as a customer's visit does.
+#
+# If the database does not answer, the run fails and GitHub emails the owner.
+name: Keep the database awake
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+  # A change to this file is tried out in its own pull request.
+  pull_request:
+    paths: [.github/workflows/keep-awake.yml]
+
+permissions: {}
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for the product list
+        env:
+          URL: ${{ secrets.VITE_SUPABASE_URL }}
+          KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            --retry 5 --retry-delay 5 --retry-all-errors \
+            --header "apikey: $KEY" --output products.json \
+            "$URL/rest/v1/products?select=id&is_active=eq.true"
+          echo "The database answered with $(jq length products.json) products."
